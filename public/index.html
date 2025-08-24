@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Enquête — Node + SWI-Prolog </title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Roboto,Arial;margin:18px;background:#f6f7fb;color:#111}
+    .card{max-width:980px;margin:0 auto;background:#fff;padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+    h1{margin:0 0 8px;font-size:20px}
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    label{display:block;font-size:13px;margin-bottom:6px}
+    select,input,textarea,button{padding:8px 10px;border-radius:8px;border:1px solid #ddd;font-size:14px}
+    .left{flex:1;min-width:240px}.right{flex:1;min-width:300px}
+    .controls{display:flex;gap:8px;margin-top:8px}
+    textarea{width:100%;height:140px;font-family:monospace}
+    .facts{background:#fafafa;border-radius:8px;padding:8px;border:1px dashed #eee;white-space:pre-wrap;font-family:monospace}
+    .reasons{background:#fff6e5;border-radius:6px;padding:8px;border:1px solid #ffe4b5;margin-top:8px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Enquête — Interface Web (Node + SWI-Prolog)</h1>
+    <p>Vérifie la culpabilité d'un suspect pour un crime, et affiche les raisons. Le serveur Node doit être lancé (npm start).</p>
+
+    <div class="row">
+      <div class="left">
+        <label>Suspect</label>
+        <select id="suspect"></select>
+
+        <label style="margin-top:10px">Type de crime</label>
+        <select id="crime"></select>
+
+        <div class="controls">
+          <button id="checkBtn">Vérifier culpabilité</button>
+          <button id="proofsBtn">Afficher preuves</button>
+          <button id="refreshBtn">Rafraîchir faits</button>
+        </div>
+
+        <div style="margin-top:12px">
+          <label>Ajouter un fait (ex: has_motive(bruno,vol).)</label>
+          <input id="factInput" placeholder="has_motive(bruno,vol)." style="width:100%" />
+          <div class="controls">
+            <button id="addFactBtn">Ajouter</button>
+            <button id="addAndReloadBtn">Ajouter + rafraîchir</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <label>Requête Prolog libre</label>
+          <input id="queryInput" placeholder="all_facts(F)." style="width:100%" />
+          <div class="controls">
+            <button id="runQueryBtn">Exécuter</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="right">
+        <label>Console / Résultats</label>
+        <textarea id="console" readonly></textarea>
+
+        <div style="margin-top:10px">
+          <label>Raisons</label>
+          <div id="reasons" class="reasons">(aucune)</div>
+        </div>
+
+        <div style="margin-top:10px">
+          <label>Faits actuels</label>
+          <div id="facts" class="facts">Chargement...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

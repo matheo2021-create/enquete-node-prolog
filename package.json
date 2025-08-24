@@ -1,0 +1,9 @@
+{
+    "name": "enquete-node-prolog",
+    "version": "1.0.0",
+    "description": "API Node.js qui interagit avec SWI-Prolog pour une enquête",
+    "main": "server.js",
+    "scripts": { "start": "node server.js" },
+    "dependencies": { "express": "^4.18.2" }
+  }
+  
